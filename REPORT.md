@@ -1,0 +1,35 @@
+# Həftə 4 hesabatı: etibarsız API-dən idempotent pipeline
+
+Tələbə ID: 2026201210 · Şəhər: Şamaxı · Sensor sayı: 5 (S26-1 ... S26-5)
+
+Bütün rəqəmlər `logs/pipeline.log` faylından götürülüb (136 sətir).
+
+## API və retry statistikası
+
+| Göstərici | Dəyər |
+|---|---|
+| Cəmi sorğu | 88 |
+| 429 (Too Many Requests) | 4 |
+| 503 (Service Unavailable) | 7 |
+| Təkrar cəhd | 11 |
+| Ən uzun gözləmə | 2.56 san |
+
+Yoxlama: 11 extract run-ı × 7 səhifə = 77 uğurlu sorğu, üstəgəl 11 xətalı sorğu = 88.
+
+Qeyd: 11-03 logda 4 dəfə, 11-04 isə 2 dəfə extract olunub (test və təkrar backfill run-ları). Ona görə cəmi rəqəmlər bütün bu run-ları əhatə edir. Hər gün ayrıca bir dəfə işlədilsə, 7 gün × 7 səhifə = 49 uğurlu sorğu olardı.
+
+## Gold nəticəsi: PM2.5 həddi
+
+PM2.5 > 35 olan saatların sayına görə həddi ən çox aşan: **S26-4, 2026-11-05, 11 saat** (maksimum 50.4).
+
+Növbəti yerlər: S26-3 (2026-11-02, 9 saat), S26-5 (2026-11-02, 8 saat).
+
+Maksimum PM2.5 dəyərinə görə ən yüksək: S26-5, 2026-11-03, 65.8.
+
+## İdempotentlik
+
+Eyni gün (2026-11-03) iki dəfə yükləndi. `count_before=35 count_after=35`, `COUNT(*)` dəyişmədi (7 gün × 5 sensor = 35). Ekran görüntüsü: `screenshots/idempotency_proof.png`.
+
+## Airflow
+
+DAG: `week4_2026201210`. 2026-11-01 – 2026-11-07 üçün backfill edildi, 7 run uğurludur. Ekran görüntüləri: `airflow_runs.png`, `airflow_graph.png`, `airflow_task_log.png`.
