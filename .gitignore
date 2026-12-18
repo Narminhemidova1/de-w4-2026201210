@@ -4,3 +4,5 @@ gold/
 *.duckdb
 .env
 __pycache__/
+*.db
+*.db
