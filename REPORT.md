@@ -38,3 +38,8 @@ DAG: `week4_2026201210`. 2026-11-01 – 2026-11-07 üçün backfill edildi, 7 ru
 
 - **curl -i:** `curl -i` ilə cavabın status sətrini və başlıqlarını gördüm. Sorğulardan biri birbaşa 503 qaytardı və bu cavabda `Retry-After` başlığı yox idi, yəni gözləmə müddətini yalnız 429-da serverdən oxumaq olar, 503-də backoff özüm hesablamalıyam.
 - **jq:** `curl -s ... | jq '.items[0]'` ilə Python yazmadan bir oxunuşun quruluşunu (`sensor`, `city`, `ts`, `temp_c`, `pm25`) bir əmrlə gördüm və transform üçün lazım olan sahələri tez təsdiqlədim.
+
+## API-nin kəşfi
+
+- Bir günün datası 120 oxunuşdur (5 sensor × 24 saat). `per_page=20` ilə bu 6 dolu səhifədir; 7-ci səhifə boş gəlir və extract generatoru məhz ona görə dayanır, buna görə hər run 7 sorğu göndərir.
+- Gördüyüm status kodları: 200 (uğurlu), 429 (Retry-After başlığı ilə) və 503 (başlıqsız).
