@@ -6,3 +6,4 @@ gold/
 __pycache__/
 *.db
 *.db
+.venv/
