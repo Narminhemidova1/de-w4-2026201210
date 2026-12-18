@@ -33,3 +33,8 @@ Eyni gün (2026-11-03) iki dəfə yükləndi. `count_before=35 count_after=35`, 
 ## Airflow
 
 DAG: `week4_2026201210`. 2026-11-01 – 2026-11-07 üçün backfill edildi, 7 run uğurludur. Ekran görüntüləri: `airflow_runs.png`, `airflow_graph.png`, `airflow_task_log.png`.
+
+## Sınaqdan keçirilən alətlər
+
+- **curl -i:** `curl -i` ilə cavabın status sətrini və başlıqlarını gördüm. Sorğulardan biri birbaşa 503 qaytardı və bu cavabda `Retry-After` başlığı yox idi, yəni gözləmə müddətini yalnız 429-da serverdən oxumaq olar, 503-də backoff özüm hesablamalıyam.
+- **jq:** `curl -s ... | jq '.items[0]'` ilə Python yazmadan bir oxunuşun quruluşunu (`sensor`, `city`, `ts`, `temp_c`, `pm25`) bir əmrlə gördüm və transform üçün lazım olan sahələri tez təsdiqlədim.
