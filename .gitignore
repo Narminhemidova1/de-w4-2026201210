@@ -1,0 +1,6 @@
+bronze/
+silver/
+gold/
+*.duckdb
+.env
+__pycache__/
