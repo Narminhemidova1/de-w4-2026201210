@@ -2,7 +2,7 @@
 
 Tələbə ID: 2026201210 · Şəhər: Şamaxı · Sensor sayı: 5 (S26-1 ... S26-5)
 
-Bütün rəqəmlər `logs/pipeline.log` faylından götürülüb (136 sətir).
+Bütün rəqəmlər `logs/pipeline.log` faylından götürülüb (138 sətir).
 
 ## API və retry statistikası
 
